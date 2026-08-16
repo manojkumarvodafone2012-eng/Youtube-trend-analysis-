@@ -139,6 +139,7 @@ nav button:hover{
 .stat{
   color:#aaa;
   margin:7px 0;
+  line-height:1.4;
 }
 
 .green{
@@ -196,8 +197,22 @@ nav button:hover{
   cursor:pointer;
 }
 
+.action:hover{
+  opacity:.85;
+}
+
 .hidden{
   display:none;
+}
+
+.loading{
+  text-align:center;
+  color:#aaa;
+  padding:25px;
+}
+
+.error{
+  border-color:#ff1744;
 }
 
 footer{
@@ -210,6 +225,24 @@ footer{
 
 footer p{
   margin:6px;
+}
+
+.channel-img{
+  width:65px;
+  height:65px;
+  border-radius:50%;
+  object-fit:cover;
+  margin-bottom:10px;
+}
+
+.channel-title{
+  font-size:20px;
+}
+
+.channel-link{
+  display:inline-block;
+  margin-top:15px;
+  text-decoration:none;
 }
 
 @media(max-width:600px){
@@ -237,7 +270,6 @@ footer p{
   }
 }
 </style>
-
 </head>
 
 <body>
@@ -256,6 +288,8 @@ footer p{
 
 <main class="container">
 
+<!-- HOME -->
+
 <section id="home">
 
   <div class="hero">
@@ -263,20 +297,39 @@ footer p{
     <h2>🌎 YouTube Trend Analysis</h2>
 
     <p>
-      Discover trending YouTube channels, fast-growing creators,
-      popular categories and rising channels.
+      Search YouTube channels and see their real public data.
     </p>
 
     <input
       id="search"
       class="search"
       type="text"
-      placeholder="🔎 Search a creator or category..."
-      onkeyup="searchCreators()"
+      placeholder="🔎 Search a YouTube creator or channel..."
+      oninput="searchCreators()"
     >
 
   </div>
 
+  <!-- REAL YOUTUBE RESULTS -->
+
+  <div class="section">
+
+    <h2>🔎 YouTube Search Results</h2>
+
+    <div id="youtubeResults" class="grid">
+
+      <div class="card">
+        <p class="stat">
+          👆 Upar search box mein kisi YouTube channel ka naam type karein.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- OLD TRENDING SECTION -->
 
   <div class="section">
 
@@ -284,7 +337,7 @@ footer p{
 
     <div class="grid">
 
-      <div class="card creatorCard">
+      <div class="card">
         <div class="rank">#1</div>
         <h3>Example Creator</h3>
         <p class="stat">Category: Gaming</p>
@@ -293,7 +346,7 @@ footer p{
         <span class="badge">Trending</span>
       </div>
 
-      <div class="card creatorCard">
+      <div class="card">
         <div class="rank">#2</div>
         <h3>Rising Creator</h3>
         <p class="stat">Category: Entertainment</p>
@@ -302,7 +355,7 @@ footer p{
         <span class="badge">Fast Growing</span>
       </div>
 
-      <div class="card creatorCard">
+      <div class="card">
         <div class="rank">#3</div>
         <h3>New Creator</h3>
         <p class="stat">Category: Education</p>
@@ -316,13 +369,15 @@ footer p{
   </div>
 
 
+  <!-- SMALL CREATORS -->
+
   <div class="section">
 
     <h2>🚀 Small Creator Spotlight</h2>
 
     <div class="grid">
 
-      <div class="card creatorCard">
+      <div class="card">
 
         <div class="creator">
 
@@ -344,7 +399,7 @@ footer p{
       </div>
 
 
-      <div class="card creatorCard">
+      <div class="card">
 
         <div class="creator">
 
@@ -371,6 +426,8 @@ footer p{
 
 </section>
 
+
+<!-- MONTH -->
 
 <section id="month" class="section hidden">
 
@@ -404,14 +461,10 @@ footer p{
 
   </div>
 
-  <div class="hero">
-    <p>
-      Real historical monthly data will be connected in a future version.
-    </p>
-  </div>
-
 </section>
 
+
+<!-- YEAR -->
 
 <section id="year" class="section hidden">
 
@@ -454,6 +507,8 @@ footer p{
 </section>
 
 
+<!-- CREATORS -->
+
 <section id="creators" class="section hidden">
 
   <h2>⭐ Creator Discovery</h2>
@@ -490,6 +545,17 @@ footer p{
 
 <script>
 
+/* =========================================
+   YOUTUBE API KEY
+   ========================================= */
+
+const API_KEY = "YOUR_API_KEY_HERE";
+
+
+/* =========================================
+   SECTION NAVIGATION
+   ========================================= */
+
 function openSection(section){
 
   document.getElementById("home").classList.add("hidden");
@@ -506,32 +572,387 @@ function openSection(section){
 }
 
 
+/* =========================================
+   YOUTUBE SEARCH
+   ========================================= */
+
+let searchTimer;
+
 function searchCreators(){
 
-  let value =
-    document.getElementById("search")
-    .value
-    .toLowerCase()
-    .trim();
+  clearTimeout(searchTimer);
 
-  let cards =
-    document.querySelectorAll(".creatorCard");
+  const input =
+    document.getElementById("search");
 
-  cards.forEach(function(card){
+  const value =
+    input.value.trim();
 
-    let text =
-      card.innerText.toLowerCase();
+  const results =
+    document.getElementById("youtubeResults");
 
-    if(text.includes(value)){
-      card.style.display="";
-    }else{
-      card.style.display="none";
-    }
+  if(value.length === 0){
 
-  });
+    results.innerHTML = `
+      <div class="card">
+        <p class="stat">
+          👆 YouTube channel search karne ke liye upar naam type karein.
+        </p>
+      </div>
+    `;
+
+    return;
+  }
+
+  if(value.length < 2){
+    return;
+  }
+
+  searchTimer = setTimeout(function(){
+
+    searchYouTubeChannels(value);
+
+  },700);
 
 }
 
+
+/* =========================================
+   FETCH YOUTUBE CHANNELS
+   ========================================= */
+
+async function searchYouTubeChannels(query){
+
+  const results =
+    document.getElementById("youtubeResults");
+
+  results.innerHTML = `
+    <div class="card">
+      <div class="loading">
+        🔎 "${escapeHTML(query)}" search ho raha hai...
+      </div>
+    </div>
+  `;
+
+
+  if(
+    !API_KEY ||
+    API_KEY === AIzaSyAIQdCVqcsXrLmxa8GUL2KFeuLTGXX6
+  ){
+
+    results.innerHTML = `
+      <div class="card error">
+
+        <h3>⚠️ API Key Missing</h3>
+
+        <p class="stat">
+          index.html ke JavaScript section mein
+          apni YouTube API key paste karein.
+        </p>
+
+      </div>
+    `;
+
+    return;
+  }
+
+
+  try{
+
+    /* STEP 1 — SEARCH CHANNELS */
+
+    const searchURL =
+      "https://www.googleapis.com/youtube/v3/search" +
+      "?part=snippet" +
+      "&type=channel" +
+      "&maxResults=10" +
+      "&q=" + encodeURIComponent(query) +
+      "&key=" + encodeURIComponent(API_KEY);
+
+
+    const searchResponse =
+      await fetch(searchURL);
+
+
+    const searchData =
+      await searchResponse.json();
+
+
+    if(searchData.error){
+
+      throw new Error(
+        searchData.error.message
+      );
+
+    }
+
+
+    if(
+      !searchData.items ||
+      searchData.items.length === 0
+    ){
+
+      results.innerHTML = `
+        <div class="card">
+
+          <h3>❌ Channel nahi mila</h3>
+
+          <p class="stat">
+            "${escapeHTML(query)}" ke liye koi channel nahi mila.
+          </p>
+
+        </div>
+      `;
+
+      return;
+
+    }
+
+
+    /* STEP 2 — GET CHANNEL IDS */
+
+    const channelIds =
+      searchData.items
+      .map(function(item){
+
+        return item.id.channelId;
+
+      })
+      .join(",");
+
+
+    /* STEP 3 — GET REAL STATISTICS */
+
+    const channelURL =
+      "https://www.googleapis.com/youtube/v3/channels" +
+      "?part=snippet,statistics" +
+      "&id=" + encodeURIComponent(channelIds) +
+      "&key=" + encodeURIComponent(API_KEY);
+
+
+    const channelResponse =
+      await fetch(channelURL);
+
+
+    const channelData =
+      await channelResponse.json();
+
+
+    if(channelData.error){
+
+      throw new Error(
+        channelData.error.message
+      );
+
+    }
+
+
+    /* STEP 4 — DISPLAY RESULTS */
+
+    results.innerHTML = "";
+
+
+    channelData.items.forEach(function(channel,index){
+
+      const title =
+        channel.snippet.title || "Unknown Channel";
+
+
+      const description =
+        channel.snippet.description || "No description";
+
+
+      const thumbnail =
+        channel.snippet.thumbnails &&
+        channel.snippet.thumbnails.medium
+        ? channel.snippet.thumbnails.medium.url
+        : "";
+
+
+      const subscribers =
+        formatNumber(
+          channel.statistics.subscriberCount
+        );
+
+
+      const views =
+        formatNumber(
+          channel.statistics.viewCount
+        );
+
+
+      const videos =
+        formatNumber(
+          channel.statistics.videoCount
+        );
+
+
+      const channelId =
+        channel.id;
+
+
+      const card =
+        document.createElement("div");
+
+
+      card.className =
+        "card creatorCard";
+
+
+      card.innerHTML = `
+
+        ${
+          thumbnail
+          ?
+          `<img
+             src="${escapeHTML(thumbnail)}"
+             class="channel-img"
+             alt="Channel logo"
+           >`
+          :
+          ""
+        }
+
+        <div class="rank">
+          #${index + 1}
+        </div>
+
+        <h3 class="channel-title">
+          ${escapeHTML(title)}
+        </h3>
+
+        <p class="stat">
+          👥 Subscribers:
+          <strong>${subscribers}</strong>
+        </p>
+
+        <p class="stat">
+          👁️ Total Views:
+          <strong>${views}</strong>
+        </p>
+
+        <p class="stat">
+          🎬 Videos:
+          <strong>${videos}</strong>
+        </p>
+
+        <p class="stat">
+          ${escapeHTML(
+            description.substring(0,160)
+          )}
+        </p>
+
+        <a
+          href="https://www.youtube.com/channel/${encodeURIComponent(channelId)}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="action channel-link"
+        >
+          ▶ Visit Channel
+        </a>
+
+      `;
+
+
+      results.appendChild(card);
+
+    });
+
+  }
+
+
+  catch(error){
+
+    console.error(error);
+
+
+    results.innerHTML = `
+      <div class="card error">
+
+        <h3>❌ Data fetch nahi ho pa raha</h3>
+
+        <p class="stat">
+          ${escapeHTML(error.message)}
+        </p>
+
+        <p class="stat">
+          API key, YouTube Data API v3 aur API restrictions check karein.
+        </p>
+
+      </div>
+    `;
+
+  }
+
+}
+
+
+/* =========================================
+   NUMBER FORMAT
+   ========================================= */
+
+function formatNumber(number){
+
+  const n =
+    Number(number || 0);
+
+
+  if(n >= 1000000000){
+
+    return (
+      n / 1000000000
+    ).toFixed(1) + "B";
+
+  }
+
+
+  if(n >= 1000000){
+
+    return (
+      n / 1000000
+    ).toFixed(1) + "M";
+
+  }
+
+
+  if(n >= 1000){
+
+    return (
+      n / 1000
+    ).toFixed(1) + "K";
+
+  }
+
+
+  return n.toString();
+
+}
+
+
+/* =========================================
+   SECURITY — ESCAPE HTML
+   ========================================= */
+
+function escapeHTML(text){
+
+  return String(text)
+
+    .replace(/&/g,"&amp;")
+
+    .replace(/</g,"&lt;")
+
+    .replace(/>/g,"&gt;")
+
+    .replace(/"/g,"&quot;")
+
+    .replace(/'/g,"&#039;");
+
+}
+
+
+/* =========================================
+   CREATOR SUBMISSION
+   ========================================= */
 
 function submitCreator(){
 
@@ -544,21 +965,4 @@ function submitCreator(){
 </script>
 
 </body>
-  </html>
-</main>
-
-<footer>
-  <p>© 2026 YT Trend Analysis</p>
-  <p>Discover • Analyse • Explore</p>
-</footer>
-
-<script>
-
-const API_KEY = AIzaSyAIQdCVqcsXrLmxa8GUL2KFeuLTGXX6
-
-// yahan tumhara poora naya JavaScript code rahega
-
-</script>
-
-</body>
-</html>
+      </html>
