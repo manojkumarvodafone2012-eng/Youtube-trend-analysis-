@@ -15,46 +15,48 @@
 
 body{
   font-family:Arial,Helvetica,sans-serif;
-  background:#08090d;
+  background:#07080c;
   color:#fff;
+  min-height:100vh;
 }
 
 header{
-  background:linear-gradient(135deg,#ff0033,#7000ff);
-  padding:32px 18px;
+  padding:45px 20px;
   text-align:center;
+  background:linear-gradient(135deg,#ff003c,#7b00ff);
 }
 
 header h1{
-  font-size:32px;
-  margin-bottom:10px;
+  font-size:38px;
+  margin-bottom:12px;
 }
 
 header p{
+  font-size:16px;
   color:#eee;
-  font-size:15px;
 }
 
 nav{
-  background:#11131a;
-  display:flex;
-  gap:8px;
-  padding:12px;
-  justify-content:center;
-  flex-wrap:wrap;
   position:sticky;
   top:0;
-  z-index:10;
+  z-index:20;
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  flex-wrap:wrap;
+  padding:12px;
+  background:#11131a;
   border-bottom:1px solid #292c35;
 }
 
 nav button{
   border:0;
+  padding:11px 18px;
+  border-radius:25px;
   background:#20232c;
   color:#fff;
-  padding:10px 15px;
-  border-radius:20px;
   cursor:pointer;
+  font-size:14px;
 }
 
 nav button:hover{
@@ -63,60 +65,67 @@ nav button:hover{
 
 .container{
   width:92%;
-  max-width:1100px;
+  max-width:1150px;
   margin:auto;
 }
 
 .hero{
-  margin:25px 0;
-  padding:28px 20px;
+  margin:28px 0;
+  padding:35px 20px;
+  text-align:center;
   background:#11131a;
   border:1px solid #292c35;
-  border-radius:18px;
-  text-align:center;
+  border-radius:22px;
 }
 
 .hero h2{
   color:#ff3157;
-  margin-bottom:10px;
+  font-size:30px;
+  margin-bottom:12px;
 }
 
 .hero p{
   color:#aaa;
-  line-height:1.5;
+  line-height:1.6;
 }
 
 .search{
   width:100%;
-  max-width:650px;
-  margin-top:20px;
-  padding:15px;
-  border-radius:10px;
-  border:1px solid #353844;
+  max-width:700px;
+  margin-top:25px;
+  padding:17px 18px;
+  border-radius:13px;
+  border:1px solid #383b46;
   background:#191b23;
-  color:#fff;
-  outline:none;
+  color:white;
   font-size:16px;
+  outline:none;
+}
+
+.search:focus{
+  border-color:#ff1744;
+  box-shadow:0 0 0 2px rgba(255,23,68,.15);
 }
 
 .section{
-  margin:35px 0;
+  margin:40px 0;
 }
 
 .section h2{
-  margin-bottom:18px;
+  margin-bottom:20px;
+  font-size:27px;
 }
 
 .grid{
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:16px;
+  grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
+  gap:18px;
 }
 
 .card{
   background:#11131a;
   border:1px solid #292c35;
-  border-radius:16px;
+  border-radius:18px;
   padding:20px;
   transition:.2s;
 }
@@ -126,19 +135,43 @@ nav button:hover{
   border-color:#ff1744;
 }
 
-.rank{
-  color:#ff1744;
-  font-size:25px;
-  font-weight:bold;
+.search-card{
+  display:flex;
+  gap:16px;
+  align-items:flex-start;
 }
 
-.card h3{
-  margin:10px 0;
+.channel-logo{
+  width:72px;
+  height:72px;
+  border-radius:50%;
+  object-fit:cover;
+  flex-shrink:0;
+  border:2px solid #ff1744;
+  background:#222;
+}
+
+.channel-info{
+  flex:1;
+  min-width:0;
+}
+
+.channel-info h3{
+  margin-bottom:9px;
+  font-size:20px;
+  word-break:break-word;
+}
+
+.rank{
+  color:#ff1744;
+  font-size:24px;
+  font-weight:bold;
+  margin-bottom:10px;
 }
 
 .stat{
   color:#aaa;
-  margin:7px 0;
+  margin:8px 0;
   line-height:1.4;
 }
 
@@ -149,106 +182,76 @@ nav button:hover{
 
 .badge{
   display:inline-block;
-  margin-top:8px;
-  padding:5px 9px;
+  margin-top:10px;
+  padding:6px 10px;
   border-radius:20px;
   background:#291824;
   color:#ff5d7d;
   font-size:12px;
 }
 
-.avatar{
-  width:55px;
-  height:55px;
-  border-radius:50%;
-  background:linear-gradient(135deg,#ff1744,#7000ff);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:22px;
-  font-weight:bold;
-}
-
-.creator{
-  display:flex;
-  align-items:center;
-  gap:14px;
-}
-
-.year-card{
-  text-align:center;
-  padding:28px 15px;
-}
-
-.year{
-  font-size:32px;
-  color:#ff3157;
-  font-weight:bold;
-}
-
 .action{
-  margin-top:18px;
-  background:linear-gradient(135deg,#ff1744,#7000ff);
-  color:white;
-  border:0;
-  padding:13px 20px;
+  display:inline-block;
+  margin-top:15px;
+  padding:11px 15px;
   border-radius:9px;
+  text-decoration:none;
+  color:#fff;
+  background:linear-gradient(135deg,#ff1744,#7000ff);
   font-weight:bold;
-  cursor:pointer;
 }
 
 .action:hover{
   opacity:.85;
 }
 
+.loading{
+  text-align:center;
+  padding:25px;
+  color:#aaa;
+}
+
+.error{
+  color:#ff647d;
+}
+
+.empty{
+  text-align:center;
+  padding:30px;
+  color:#888;
+}
+
 .hidden{
   display:none;
 }
 
-.loading{
+.year-card{
   text-align:center;
-  color:#aaa;
-  padding:25px;
+  padding:30px;
 }
 
-.error{
-  border-color:#ff1744;
+.year{
+  font-size:35px;
+  color:#ff3157;
+  font-weight:bold;
 }
 
 footer{
-  margin-top:50px;
-  padding:30px 15px;
+  margin-top:60px;
+  padding:35px 15px;
   text-align:center;
-  border-top:1px solid #252831;
   color:#777;
-}
-
-footer p{
-  margin:6px;
-}
-
-.channel-img{
-  width:65px;
-  height:65px;
-  border-radius:50%;
-  object-fit:cover;
-  margin-bottom:10px;
-}
-
-.channel-title{
-  font-size:20px;
-}
-
-.channel-link{
-  display:inline-block;
-  margin-top:15px;
-  text-decoration:none;
+  border-top:1px solid #252831;
 }
 
 @media(max-width:600px){
 
   header h1{
-    font-size:26px;
+    font-size:28px;
+  }
+
+  header{
+    padding:35px 15px;
   }
 
   nav{
@@ -262,11 +265,20 @@ footer p{
   }
 
   .hero{
-    padding:22px 15px;
+    padding:25px 15px;
   }
 
-  .section h2{
-    font-size:22px;
+  .hero h2{
+    font-size:24px;
+  }
+
+  .search-card{
+    gap:12px;
+  }
+
+  .channel-logo{
+    width:60px;
+    height:60px;
   }
 }
 </style>
@@ -276,19 +288,17 @@ footer p{
 
 <header>
   <h1>🔥 YT Trend Analysis</h1>
-  <p>Discover. Analyse. Explore YouTube Trends.</p>
+  <p>Discover • Analyse • Explore YouTube Trends</p>
 </header>
 
 <nav>
-  <button onclick="openSection('home')">Home</button>
+  <button onclick="openSection('home')">🏠 Home</button>
   <button onclick="openSection('month')">📅 Month</button>
   <button onclick="openSection('year')">📊 Year</button>
   <button onclick="openSection('creators')">⭐ Creators</button>
 </nav>
 
 <main class="container">
-
-<!-- HOME -->
 
 <section id="home">
 
@@ -297,20 +307,19 @@ footer p{
     <h2>🌎 YouTube Trend Analysis</h2>
 
     <p>
-      Search YouTube channels and see their real public data.
+      Search any YouTube channel and discover its real public data,
+      channel logo, subscribers, views and videos.
     </p>
 
     <input
       id="search"
       class="search"
       type="text"
-      placeholder="🔎 Search a YouTube creator or channel..."
-      oninput="searchCreators()"
+      placeholder="🔎 Search YouTube channel..."
+      autocomplete="off"
     >
 
   </div>
-
-  <!-- REAL YOUTUBE RESULTS -->
 
   <div class="section">
 
@@ -318,18 +327,13 @@ footer p{
 
     <div id="youtubeResults" class="grid">
 
-      <div class="card">
-        <p class="stat">
-          👆 Upar search box mein kisi YouTube channel ka naam type karein.
-        </p>
+      <div class="card empty">
+        Search for a YouTube channel to see real results.
       </div>
 
     </div>
 
   </div>
-
-
-  <!-- OLD TRENDING SECTION -->
 
   <div class="section">
 
@@ -339,85 +343,29 @@ footer p{
 
       <div class="card">
         <div class="rank">#1</div>
-        <h3>Example Creator</h3>
-        <p class="stat">Category: Gaming</p>
-        <p class="stat">Views: 120M</p>
-        <p class="stat green">Growth: +28%</p>
-        <span class="badge">Trending</span>
+        <h3>Discover Creators</h3>
+        <p class="stat">
+          Search YouTube channels above to explore real public data.
+        </p>
+        <span class="badge">Explore</span>
       </div>
 
       <div class="card">
         <div class="rank">#2</div>
-        <h3>Rising Creator</h3>
-        <p class="stat">Category: Entertainment</p>
-        <p class="stat">Views: 95M</p>
-        <p class="stat green">Growth: +22%</p>
-        <span class="badge">Fast Growing</span>
+        <h3>Fast Growing Channels</h3>
+        <p class="stat">
+          Find interesting creators before they become huge.
+        </p>
+        <span class="badge">Rising</span>
       </div>
 
       <div class="card">
         <div class="rank">#3</div>
-        <h3>New Creator</h3>
-        <p class="stat">Category: Education</p>
-        <p class="stat">Views: 70M</p>
-        <p class="stat green">Growth: +19%</p>
-        <span class="badge">Rising</span>
-      </div>
-
-    </div>
-
-  </div>
-
-
-  <!-- SMALL CREATORS -->
-
-  <div class="section">
-
-    <h2>🚀 Small Creator Spotlight</h2>
-
-    <div class="grid">
-
-      <div class="card">
-
-        <div class="creator">
-
-          <div class="avatar">A</div>
-
-          <div>
-            <h3>Example Creator</h3>
-            <p class="stat">8.5K Subscribers</p>
-          </div>
-
-        </div>
-
+        <h3>Creator Discovery</h3>
         <p class="stat">
-          A growing creator worth discovering.
+          Explore channels from different categories.
         </p>
-
-        <span class="badge">Featured</span>
-
-      </div>
-
-
-      <div class="card">
-
-        <div class="creator">
-
-          <div class="avatar">B</div>
-
-          <div>
-            <h3>Rising Channel</h3>
-            <p class="stat">12K Subscribers</p>
-          </div>
-
-        </div>
-
-        <p class="stat">
-          Discover smaller channels before they become huge.
-        </p>
-
-        <span class="badge">Rising</span>
-
+        <span class="badge">Discover</span>
       </div>
 
     </div>
@@ -426,8 +374,6 @@ footer p{
 
 </section>
 
-
-<!-- MONTH -->
 
 <section id="month" class="section hidden">
 
@@ -437,34 +383,32 @@ footer p{
 
     <div class="card">
       <h3>January</h3>
-      <p class="stat">Top Category: Gaming</p>
-      <p class="stat green">Growth: +34%</p>
+      <p class="stat">YouTube Trends</p>
+      <span class="badge">Analysis</span>
     </div>
 
     <div class="card">
       <h3>February</h3>
-      <p class="stat">Top Category: Entertainment</p>
-      <p class="stat green">Growth: +41%</p>
+      <p class="stat">YouTube Trends</p>
+      <span class="badge">Analysis</span>
     </div>
 
     <div class="card">
       <h3>March</h3>
-      <p class="stat">Top Category: Shorts</p>
-      <p class="stat green">Growth: +52%</p>
+      <p class="stat">YouTube Trends</p>
+      <span class="badge">Analysis</span>
     </div>
 
     <div class="card">
       <h3>April</h3>
-      <p class="stat">Top Category: Vlog</p>
-      <p class="stat green">Growth: +29%</p>
+      <p class="stat">YouTube Trends</p>
+      <span class="badge">Analysis</span>
     </div>
 
   </div>
 
 </section>
 
-
-<!-- YEAR -->
 
 <section id="year" class="section hidden">
 
@@ -474,40 +418,33 @@ footer p{
 
     <div class="card year-card">
       <div class="year">2022</div>
-      <p class="stat">YouTube Trends</p>
-      <span class="badge">Historical</span>
+      <p class="stat">Historical Trends</p>
     </div>
 
     <div class="card year-card">
       <div class="year">2023</div>
-      <p class="stat">YouTube Trends</p>
-      <span class="badge">Historical</span>
+      <p class="stat">Historical Trends</p>
     </div>
 
     <div class="card year-card">
       <div class="year">2024</div>
-      <p class="stat">YouTube Trends</p>
-      <span class="badge">Historical</span>
+      <p class="stat">Historical Trends</p>
     </div>
 
     <div class="card year-card">
       <div class="year">2025</div>
-      <p class="stat">YouTube Trends</p>
-      <span class="badge">Historical</span>
+      <p class="stat">Historical Trends</p>
     </div>
 
     <div class="card year-card">
       <div class="year">2026</div>
       <p class="stat">Current Trends</p>
-      <span class="badge">Latest</span>
     </div>
 
   </div>
 
 </section>
 
-
-<!-- CREATORS -->
 
 <section id="creators" class="section hidden">
 
@@ -518,7 +455,7 @@ footer p{
     <h2>Are you a YouTube creator?</h2>
 
     <p>
-      Get discovered by people looking for new creators.
+      Get discovered by people searching for new creators.
     </p>
 
     <button class="action" onclick="submitCreator()">
@@ -535,10 +472,7 @@ footer p{
 <footer>
 
   <p>© 2026 YT Trend Analysis</p>
-
-  <p>
-    Discover • Analyse • Explore
-  </p>
+  <p>Discover • Analyse • Explore</p>
 
 </footer>
 
@@ -549,21 +483,33 @@ footer p{
    YOUTUBE API KEY
    ========================================= */
 
-const API_KEY = "YOUR_API_KEY_HERE";
+const API_KEY = "YAHAN_APNI_API_KEY_PASTE_KARO";
 
 
 /* =========================================
-   SECTION NAVIGATION
+   NAVIGATION
    ========================================= */
 
 function openSection(section){
 
-  document.getElementById("home").classList.add("hidden");
-  document.getElementById("month").classList.add("hidden");
-  document.getElementById("year").classList.add("hidden");
-  document.getElementById("creators").classList.add("hidden");
+  const sections = [
+    "home",
+    "month",
+    "year",
+    "creators"
+  ];
 
-  document.getElementById(section).classList.remove("hidden");
+  sections.forEach(id => {
+
+    document
+      .getElementById(id)
+      .classList.add("hidden");
+
+  });
+
+  document
+    .getElementById(section)
+    .classList.remove("hidden");
 
   window.scrollTo({
     top:0,
@@ -573,52 +519,41 @@ function openSection(section){
 
 
 /* =========================================
-   YOUTUBE SEARCH
+   SEARCH
    ========================================= */
 
 let searchTimer;
 
-function searchCreators(){
+document
+  .getElementById("search")
+  .addEventListener("input", function(){
 
-  clearTimeout(searchTimer);
+    clearTimeout(searchTimer);
 
-  const input =
-    document.getElementById("search");
+    const query = this.value.trim();
 
-  const value =
-    input.value.trim();
+    if(query.length < 2){
 
-  const results =
-    document.getElementById("youtubeResults");
+      document.getElementById("youtubeResults").innerHTML = `
+        <div class="card empty">
+          Search for a YouTube channel to see real results.
+        </div>
+      `;
 
-  if(value.length === 0){
+      return;
+    }
 
-    results.innerHTML = `
-      <div class="card">
-        <p class="stat">
-          👆 YouTube channel search karne ke liye upar naam type karein.
-        </p>
-      </div>
-    `;
+    searchTimer = setTimeout(function(){
 
-    return;
-  }
+      searchYouTubeChannels(query);
 
-  if(value.length < 2){
-    return;
-  }
+    },700);
 
-  searchTimer = setTimeout(function(){
-
-    searchYouTubeChannels(value);
-
-  },700);
-
-}
+});
 
 
 /* =========================================
-   FETCH YOUTUBE CHANNELS
+   YOUTUBE SEARCH
    ========================================= */
 
 async function searchYouTubeChannels(query){
@@ -627,47 +562,39 @@ async function searchYouTubeChannels(query){
     document.getElementById("youtubeResults");
 
   results.innerHTML = `
-    <div class="card">
-      <div class="loading">
-        🔎 "${escapeHTML(query)}" search ho raha hai...
-      </div>
+    <div class="card loading">
+      🔎 "${escapeHTML(query)}" search ho raha hai...
     </div>
   `;
 
 
-  if(
-    !API_KEY ||
-    API_KEY === AIzaSyAIQdCVqcsXrLmxa8GUL2KFeuLTGXX6
-  ){
-
-    results.innerHTML = `
-      <div class="card error">
-
-        <h3>⚠️ API Key Missing</h3>
-
-        <p class="stat">
-          index.html ke JavaScript section mein
-          apni YouTube API key paste karein.
-        </p>
-
-      </div>
-    `;
-
-    return;
-  }
-
-
   try{
 
-    /* STEP 1 — SEARCH CHANNELS */
+    if(
+      !API_KEY ||
+      API_KEY === AIzaSyAIQdCVqcsXrLmxa8GUL2KFeuLTGXX6
+    ){
+
+      throw new Error(
+        "API key code me add nahi ki gayi."
+      );
+
+    }
+
+
+    /* STEP 1
+       Search YouTube channels
+    */
 
     const searchURL =
       "https://www.googleapis.com/youtube/v3/search" +
       "?part=snippet" +
       "&type=channel" +
       "&maxResults=10" +
-      "&q=" + encodeURIComponent(query) +
-      "&key=" + encodeURIComponent(API_KEY);
+      "&q=" +
+      encodeURIComponent(query) +
+      "&key=" +
+      encodeURIComponent(API_KEY);
 
 
     const searchResponse =
@@ -678,10 +605,11 @@ async function searchYouTubeChannels(query){
       await searchResponse.json();
 
 
-    if(searchData.error){
+    if(!searchResponse.ok || searchData.error){
 
       throw new Error(
-        searchData.error.message
+        searchData.error?.message ||
+        "YouTube search request failed."
       );
 
     }
@@ -693,41 +621,46 @@ async function searchYouTubeChannels(query){
     ){
 
       results.innerHTML = `
-        <div class="card">
-
-          <h3>❌ Channel nahi mila</h3>
-
-          <p class="stat">
-            "${escapeHTML(query)}" ke liye koi channel nahi mila.
-          </p>
-
+        <div class="card empty">
+          ❌ Koi YouTube channel nahi mila.
         </div>
       `;
 
       return;
+    }
+
+
+    /* STEP 2
+       Get channel IDs
+    */
+
+    const channelIds =
+      searchData.items
+        .map(item => item.id.channelId)
+        .filter(Boolean)
+        .join(",");
+
+
+    if(!channelIds){
+
+      throw new Error(
+        "Channel ID nahi mila."
+      );
 
     }
 
 
-    /* STEP 2 — GET CHANNEL IDS */
-
-    const channelIds =
-      searchData.items
-      .map(function(item){
-
-        return item.id.channelId;
-
-      })
-      .join(",");
-
-
-    /* STEP 3 — GET REAL STATISTICS */
+    /* STEP 3
+       Get real statistics
+    */
 
     const channelURL =
       "https://www.googleapis.com/youtube/v3/channels" +
       "?part=snippet,statistics" +
-      "&id=" + encodeURIComponent(channelIds) +
-      "&key=" + encodeURIComponent(API_KEY);
+      "&id=" +
+      encodeURIComponent(channelIds) +
+      "&key=" +
+      encodeURIComponent(API_KEY);
 
 
     const channelResponse =
@@ -738,148 +671,200 @@ async function searchYouTubeChannels(query){
       await channelResponse.json();
 
 
-    if(channelData.error){
+    if(!channelResponse.ok || channelData.error){
 
       throw new Error(
-        channelData.error.message
+        channelData.error?.message ||
+        "Channel data request failed."
       );
 
     }
 
 
-    /* STEP 4 — DISPLAY RESULTS */
+    if(
+      !channelData.items ||
+      channelData.items.length === 0
+    ){
+
+      throw new Error(
+        "Channel information nahi mili."
+      );
+
+    }
+
+
+    /* STEP 4
+       Display results
+    */
 
     results.innerHTML = "";
 
 
-    channelData.items.forEach(function(channel,index){
+    channelData.items.forEach(
+      (channel,index) => {
 
-      const title =
-        channel.snippet.title || "Unknown Channel";
+        const snippet =
+          channel.snippet || {};
 
-
-      const description =
-        channel.snippet.description || "No description";
-
-
-      const thumbnail =
-        channel.snippet.thumbnails &&
-        channel.snippet.thumbnails.medium
-        ? channel.snippet.thumbnails.medium.url
-        : "";
+        const statistics =
+          channel.statistics || {};
 
 
-      const subscribers =
-        formatNumber(
-          channel.statistics.subscriberCount
-        );
+        const title =
+          snippet.title || "Unknown Channel";
 
 
-      const views =
-        formatNumber(
-          channel.statistics.viewCount
-        );
+        const description =
+          snippet.description || "";
 
 
-      const videos =
-        formatNumber(
-          channel.statistics.videoCount
-        );
+        /* REAL YOUTUBE CHANNEL LOGO */
+
+        const logo =
+          snippet.thumbnails?.high?.url ||
+          snippet.thumbnails?.medium?.url ||
+          snippet.thumbnails?.default?.url ||
+          "";
 
 
-      const channelId =
-        channel.id;
+        const subscribers =
+          formatNumber(
+            statistics.subscriberCount
+          );
 
 
-      const card =
-        document.createElement("div");
+        const views =
+          formatNumber(
+            statistics.viewCount
+          );
 
 
-      card.className =
-        "card creatorCard";
+        const videos =
+          formatNumber(
+            statistics.videoCount
+          );
 
 
-      card.innerHTML = `
-
-        ${
-          thumbnail
-          ?
-          `<img
-             src="${escapeHTML(thumbnail)}"
-             class="channel-img"
-             alt="Channel logo"
-           >`
-          :
-          ""
-        }
-
-        <div class="rank">
-          #${index + 1}
-        </div>
-
-        <h3 class="channel-title">
-          ${escapeHTML(title)}
-        </h3>
-
-        <p class="stat">
-          👥 Subscribers:
-          <strong>${subscribers}</strong>
-        </p>
-
-        <p class="stat">
-          👁️ Total Views:
-          <strong>${views}</strong>
-        </p>
-
-        <p class="stat">
-          🎬 Videos:
-          <strong>${videos}</strong>
-        </p>
-
-        <p class="stat">
-          ${escapeHTML(
-            description.substring(0,160)
-          )}
-        </p>
-
-        <a
-          href="https://www.youtube.com/channel/${encodeURIComponent(channelId)}"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="action channel-link"
-        >
-          ▶ Visit Channel
-        </a>
-
-      `;
+        const channelId =
+          channel.id;
 
 
-      results.appendChild(card);
+        const published =
+          formatDate(
+            snippet.publishedAt
+          );
 
-    });
+
+        const card =
+          document.createElement("div");
+
+
+        card.className =
+          "card";
+
+
+        card.innerHTML = `
+
+          <div class="search-card">
+
+            <img
+              class="channel-logo"
+              src="${escapeHTML(logo)}"
+              alt="${escapeHTML(title)}"
+              loading="lazy"
+              onerror="this.style.display='none'"
+            >
+
+            <div class="channel-info">
+
+              <div class="rank">
+                #${index + 1}
+              </div>
+
+              <h3>
+                ${escapeHTML(title)}
+              </h3>
+
+              <p class="stat">
+                👥 Subscribers:
+                <strong>${subscribers}</strong>
+              </p>
+
+              <p class="stat">
+                👁️ Total Views:
+                <strong>${views}</strong>
+              </p>
+
+              <p class="stat">
+                🎬 Videos:
+                <strong>${videos}</strong>
+              </p>
+
+              <p class="stat">
+                📅 Joined:
+                ${published}
+              </p>
+
+              <p class="stat">
+                ${escapeHTML(
+                  description.substring(0,150)
+                )}
+              </p>
+
+              <span class="badge">
+                YouTube Channel
+              </span>
+
+              <br>
+
+              <a
+                href="https://www.youtube.com/channel/${encodeURIComponent(channelId)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="action"
+              >
+                ▶ Visit Channel
+              </a>
+
+            </div>
+
+          </div>
+
+        `;
+
+
+        results.appendChild(card);
+
+      }
+    );
 
   }
 
-
   catch(error){
 
-    console.error(error);
+    console.error(
+      "YouTube API Error:",
+      error
+    );
 
 
     results.innerHTML = `
+
       <div class="card error">
 
-        <h3>❌ Data fetch nahi ho pa raha</h3>
+        ❌ Data fetch nahi ho pa raha.
 
         <p class="stat">
           ${escapeHTML(error.message)}
         </p>
 
         <p class="stat">
-          API key, YouTube Data API v3 aur API restrictions check karein.
+          Google Cloud me YouTube Data API v3,
+          API key aur quota/restrictions check karein.
         </p>
 
       </div>
+
     `;
 
   }
@@ -924,27 +909,45 @@ function formatNumber(number){
   }
 
 
-  return n.toString();
+  return n.toLocaleString();
 
 }
 
 
 /* =========================================
-   SECURITY — ESCAPE HTML
+   DATE FORMAT
+   ========================================= */
+
+function formatDate(date){
+
+  if(!date){
+    return "Unknown";
+  }
+
+  return new Date(date)
+    .toLocaleDateString(
+      "en-IN",
+      {
+        day:"numeric",
+        month:"short",
+        year:"numeric"
+      }
+    );
+
+}
+
+
+/* =========================================
+   SECURITY
    ========================================= */
 
 function escapeHTML(text){
 
-  return String(text)
-
+  return String(text || "")
     .replace(/&/g,"&amp;")
-
     .replace(/</g,"&lt;")
-
     .replace(/>/g,"&gt;")
-
     .replace(/"/g,"&quot;")
-
     .replace(/'/g,"&#039;");
 
 }
@@ -965,4 +968,4 @@ function submitCreator(){
 </script>
 
 </body>
-      </html>
+</html>
