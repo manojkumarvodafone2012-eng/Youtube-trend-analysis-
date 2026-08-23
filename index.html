@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>YT Trend Analysis</title>
+<title>Viral Pulse - What's Trending Now</title>
 
 <style>
 *{
@@ -13,28 +13,57 @@
   box-sizing:border-box;
 }
 
+:root{
+  --bg:#070910;
+  --card:#10131d;
+  --card2:#151925;
+  --border:#292e3d;
+  --text:#ffffff;
+  --muted:#9da4b5;
+  --pink:#ff176b;
+  --purple:#7b2cff;
+  --green:#25d695;
+  --yellow:#ffc928;
+  --blue:#27a7ff;
+}
+
 body{
   font-family:Arial,Helvetica,sans-serif;
-  background:#07080c;
-  color:#fff;
+  background:var(--bg);
+  color:var(--text);
   min-height:100vh;
 }
 
+/* HEADER */
+
 header{
-  padding:45px 20px;
+  padding:38px 18px;
   text-align:center;
-  background:linear-gradient(135deg,#ff003c,#7b00ff);
+  background:
+    radial-gradient(circle at 20% 20%,#ff176b55,transparent 35%),
+    radial-gradient(circle at 80% 20%,#7b2cff66,transparent 35%),
+    linear-gradient(135deg,#160b20,#080912);
+  border-bottom:1px solid var(--border);
 }
 
-header h1{
+.logo{
   font-size:38px;
-  margin-bottom:12px;
+  font-weight:800;
+  margin-bottom:10px;
+}
+
+.logo span{
+  background:linear-gradient(90deg,#ff176b,#a342ff);
+  -webkit-background-clip:text;
+  color:transparent;
 }
 
 header p{
+  color:#b9bfce;
   font-size:16px;
-  color:#eee;
 }
+
+/* NAV */
 
 nav{
   position:sticky;
@@ -43,25 +72,31 @@ nav{
   display:flex;
   justify-content:center;
   gap:10px;
-  flex-wrap:wrap;
   padding:12px;
-  background:#11131a;
-  border-bottom:1px solid #292c35;
+  background:#0c0f17ee;
+  backdrop-filter:blur(15px);
+  border-bottom:1px solid var(--border);
+  overflow-x:auto;
 }
 
 nav button{
-  border:0;
-  padding:11px 18px;
-  border-radius:25px;
-  background:#20232c;
+  border:1px solid var(--border);
+  background:#171b27;
   color:#fff;
+  padding:10px 17px;
+  border-radius:22px;
   cursor:pointer;
+  white-space:nowrap;
   font-size:14px;
 }
 
-nav button:hover{
-  background:#ff1744;
+nav button:hover,
+nav button.active{
+  background:linear-gradient(135deg,var(--pink),var(--purple));
+  border-color:transparent;
 }
+
+/* CONTAINER */
 
 .container{
   width:92%;
@@ -69,216 +104,340 @@ nav button:hover{
   margin:auto;
 }
 
+/* HERO */
+
 .hero{
   margin:28px 0;
-  padding:35px 20px;
+  padding:30px 20px;
   text-align:center;
-  background:#11131a;
-  border:1px solid #292c35;
+  border:1px solid var(--border);
   border-radius:22px;
+  background:
+    radial-gradient(circle at 50% 0%,#7b2cff22,transparent 50%),
+    var(--card);
 }
 
-.hero h2{
-  color:#ff3157;
-  font-size:30px;
+.hero h1{
+  font-size:34px;
   margin-bottom:12px;
 }
 
+.hero h1 span{
+  color:var(--pink);
+}
+
 .hero p{
-  color:#aaa;
+  color:var(--muted);
   line-height:1.6;
+}
+
+.controls{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:22px;
+}
+
+select,
+.search{
+  padding:14px 16px;
+  background:var(--card2);
+  color:#fff;
+  border:1px solid var(--border);
+  border-radius:11px;
+  outline:none;
+  font-size:15px;
 }
 
 .search{
   width:100%;
-  max-width:700px;
-  margin-top:25px;
-  padding:17px 18px;
-  border-radius:13px;
-  border:1px solid #383b46;
-  background:#191b23;
-  color:white;
-  font-size:16px;
-  outline:none;
+  max-width:480px;
 }
 
+select:focus,
 .search:focus{
-  border-color:#ff1744;
-  box-shadow:0 0 0 2px rgba(255,23,68,.15);
+  border-color:var(--pink);
 }
+
+/* LIVE */
+
+.live{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  margin-top:18px;
+  color:var(--green);
+  font-size:13px;
+}
+
+.dot{
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:var(--green);
+  box-shadow:0 0 12px var(--green);
+}
+
+/* SECTIONS */
 
 .section{
-  margin:40px 0;
+  margin:38px 0;
 }
 
-.section h2{
-  margin-bottom:20px;
-  font-size:27px;
+.section-title{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:18px;
 }
 
-.grid{
+.section-title h2{
+  font-size:24px;
+}
+
+.section-title span{
+  color:var(--muted);
+  font-size:13px;
+}
+
+/* CATEGORY */
+
+.categories{
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
-  gap:18px;
+  grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+  gap:12px;
 }
 
-.card{
-  background:#11131a;
-  border:1px solid #292c35;
-  border-radius:18px;
-  padding:20px;
+.category{
+  padding:18px 10px;
+  text-align:center;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:15px;
+  cursor:pointer;
   transition:.2s;
 }
 
-.card:hover{
-  transform:translateY(-4px);
-  border-color:#ff1744;
+.category:hover{
+  transform:translateY(-3px);
+  border-color:var(--pink);
 }
 
-.search-card{
-  display:flex;
+.category .emoji{
+  font-size:28px;
+  display:block;
+  margin-bottom:8px;
+}
+
+.category small{
+  color:var(--muted);
+}
+
+/* TREND GRID */
+
+.trend-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
   gap:16px;
-  align-items:flex-start;
 }
 
-.channel-logo{
-  width:72px;
-  height:72px;
-  border-radius:50%;
-  object-fit:cover;
-  flex-shrink:0;
-  border:2px solid #ff1744;
-  background:#222;
+.trend-card{
+  position:relative;
+  padding:20px;
+  background:linear-gradient(145deg,var(--card),#0d1018);
+  border:1px solid var(--border);
+  border-radius:18px;
+  transition:.2s;
 }
 
-.channel-info{
-  flex:1;
-  min-width:0;
-}
-
-.channel-info h3{
-  margin-bottom:9px;
-  font-size:20px;
-  word-break:break-word;
+.trend-card:hover{
+  transform:translateY(-4px);
+  border-color:#ff176b99;
+  box-shadow:0 10px 35px #0008;
 }
 
 .rank{
-  color:#ff1744;
-  font-size:24px;
+  font-size:25px;
   font-weight:bold;
+  color:var(--pink);
+}
+
+.trend-name{
+  font-size:19px;
+  font-weight:bold;
+  margin:10px 0;
+}
+
+.topic{
+  color:var(--muted);
+  font-size:13px;
+  margin-bottom:13px;
+}
+
+.growth{
+  color:var(--green);
+  font-weight:bold;
+  font-size:17px;
+}
+
+.bar{
+  height:7px;
+  background:#242938;
+  border-radius:20px;
+  margin-top:12px;
+  overflow:hidden;
+}
+
+.bar div{
+  height:100%;
+  background:linear-gradient(90deg,var(--pink),var(--purple));
+  border-radius:20px;
+}
+
+.tag{
+  display:inline-block;
+  margin-top:15px;
+  padding:6px 10px;
+  background:#29182a;
+  color:#ff709c;
+  border-radius:20px;
+  font-size:11px;
+}
+
+/* PLATFORM */
+
+.platform-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:15px;
+}
+
+.platform{
+  padding:22px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:17px;
+}
+
+.platform-icon{
+  font-size:32px;
   margin-bottom:10px;
 }
 
-.stat{
-  color:#aaa;
-  margin:8px 0;
-  line-height:1.4;
+.platform h3{
+  margin-bottom:7px;
 }
 
-.green{
-  color:#32d583;
-  font-weight:bold;
+.platform p{
+  color:var(--muted);
+  font-size:13px;
 }
 
-.badge{
-  display:inline-block;
-  margin-top:10px;
-  padding:6px 10px;
-  border-radius:20px;
-  background:#291824;
-  color:#ff5d7d;
-  font-size:12px;
+.platform strong{
+  display:block;
+  color:var(--green);
+  margin-top:12px;
 }
 
-.action{
-  display:inline-block;
-  margin-top:15px;
-  padding:11px 15px;
-  border-radius:9px;
-  text-decoration:none;
+/* SEARCH RESULTS */
+
+#results{
+  margin-top:20px;
+}
+
+.result{
+  padding:18px;
+  margin-bottom:12px;
+  border:1px solid var(--border);
+  background:var(--card);
+  border-radius:15px;
+}
+
+.result h3{
+  margin-bottom:7px;
+}
+
+.result p{
+  color:var(--muted);
+  font-size:13px;
+}
+
+/* BUTTON */
+
+.button{
+  border:0;
+  padding:12px 18px;
+  border-radius:10px;
   color:#fff;
-  background:linear-gradient(135deg,#ff1744,#7000ff);
   font-weight:bold;
+  background:linear-gradient(135deg,var(--pink),var(--purple));
+  cursor:pointer;
 }
 
-.action:hover{
-  opacity:.85;
+.button:hover{
+  opacity:.9;
 }
 
-.loading{
-  text-align:center;
+/* INFO */
+
+.info{
   padding:25px;
-  color:#aaa;
+  background:linear-gradient(135deg,#171325,#111522);
+  border:1px solid var(--border);
+  border-radius:18px;
 }
 
-.error{
-  color:#ff647d;
+.info h2{
+  margin-bottom:10px;
 }
 
-.empty{
-  text-align:center;
-  padding:30px;
-  color:#888;
+.info p{
+  color:var(--muted);
+  line-height:1.7;
 }
 
-.hidden{
-  display:none;
-}
-
-.year-card{
-  text-align:center;
-  padding:30px;
-}
-
-.year{
-  font-size:35px;
-  color:#ff3157;
-  font-weight:bold;
-}
+/* FOOTER */
 
 footer{
   margin-top:60px;
-  padding:35px 15px;
+  padding:30px 15px;
   text-align:center;
-  color:#777;
-  border-top:1px solid #252831;
+  color:#6f7687;
+  border-top:1px solid var(--border);
 }
+
+footer strong{
+  color:#fff;
+}
+
+/* MOBILE */
 
 @media(max-width:600px){
 
-  header h1{
-    font-size:28px;
+  .logo{
+    font-size:29px;
   }
 
-  header{
-    padding:35px 15px;
+  .hero h1{
+    font-size:26px;
+  }
+
+  .section-title h2{
+    font-size:20px;
   }
 
   nav{
     justify-content:flex-start;
-    overflow-x:auto;
-    flex-wrap:nowrap;
   }
 
-  nav button{
-    white-space:nowrap;
+  .trend-grid{
+    grid-template-columns:1fr;
   }
 
-  .hero{
-    padding:25px 15px;
-  }
-
-  .hero h2{
-    font-size:24px;
-  }
-
-  .search-card{
-    gap:12px;
-  }
-
-  .channel-logo{
-    width:60px;
-    height:60px;
+  .platform-grid{
+    grid-template-columns:1fr 1fr;
   }
 }
 </style>
@@ -287,663 +446,642 @@ footer{
 <body>
 
 <header>
-  <h1>🔥 YT Trend Analysis</h1>
-  <p>Discover • Analyse • Explore YouTube Trends</p>
+
+  <div class="logo">
+    🔥 <span>Viral Pulse</span>
+  </div>
+
+  <p>
+    Discover what's trending across the internet
+  </p>
+
 </header>
 
+
 <nav>
-  <button onclick="openSection('home')">🏠 Home</button>
-  <button onclick="openSection('month')">📅 Month</button>
-  <button onclick="openSection('year')">📊 Year</button>
-  <button onclick="openSection('creators')">⭐ Creators</button>
+
+  <button class="active" onclick="showHome(this)">
+    🏠 Home
+  </button>
+
+  <button onclick="filterCategory('All',this)">
+    🔥 Trending
+  </button>
+
+  <button onclick="filterCategory('Gaming',this)">
+    🎮 Gaming
+  </button>
+
+  <button onclick="filterCategory('Entertainment',this)">
+    🎬 Entertainment
+  </button>
+
+  <button onclick="filterCategory('Technology',this)">
+    🤖 Tech
+  </button>
+
+  <button onclick="filterCategory('Sports',this)">
+    ⚽ Sports
+  </button>
+
 </nav>
+
 
 <main class="container">
 
-<section id="home">
 
-  <div class="hero">
+<!-- HERO -->
 
-    <h2>🌎 YouTube Trend Analysis</h2>
+<section class="hero">
+
+  <h1>
+    What's <span>Trending</span> Right Now?
+  </h1>
+
+  <p>
+    Explore viral topics, rising searches, popular categories
+    and internet trends.
+  </p>
+
+
+  <div class="controls">
+
+    <select id="country" onchange="changeCountry()">
+      <option value="India">🇮🇳 India</option>
+      <option value="USA">🇺🇸 USA</option>
+      <option value="UK">🇬🇧 United Kingdom</option>
+      <option value="Worldwide">🌎 Worldwide</option>
+    </select>
+
+
+    <select id="time">
+      <option>Today</option>
+      <option>This Week</option>
+      <option>This Month</option>
+    </select>
+
+  </div>
+
+
+  <div class="live">
+
+    <span class="dot"></span>
+
+    Trending dashboard
+
+    <span id="countryText">• India</span>
+
+  </div>
+
+</section>
+
+
+<!-- SEARCH -->
+
+<section class="section">
+
+  <div class="section-title">
+
+    <h2>🔎 Search Trends</h2>
+
+    <span>Find a topic</span>
+
+  </div>
+
+
+  <input
+    id="search"
+    class="search"
+    type="text"
+    placeholder="Search a topic e.g. AI, Cricket, Gaming..."
+    oninput="searchTrend()"
+  >
+
+  <div id="results"></div>
+
+</section>
+
+
+<!-- CATEGORIES -->
+
+<section class="section">
+
+  <div class="section-title">
+
+    <h2>📂 Explore Categories</h2>
+
+  </div>
+
+
+  <div class="categories">
+
+    <div class="category" onclick="filterCategory('Gaming')">
+      <span class="emoji">🎮</span>
+      Gaming
+      <small>Trending</small>
+    </div>
+
+    <div class="category" onclick="filterCategory('Entertainment')">
+      <span class="emoji">🎬</span>
+      Entertainment
+      <small>Hot</small>
+    </div>
+
+    <div class="category" onclick="filterCategory('Technology')">
+      <span class="emoji">🤖</span>
+      Technology
+      <small>Rising</small>
+    </div>
+
+    <div class="category" onclick="filterCategory('Sports')">
+      <span class="emoji">⚽</span>
+      Sports
+      <small>Live</small>
+    </div>
+
+    <div class="category" onclick="filterCategory('Music')">
+      <span class="emoji">🎵</span>
+      Music
+      <small>Viral</small>
+    </div>
+
+    <div class="category" onclick="filterCategory('News')">
+      <span class="emoji">📰</span>
+      News
+      <small>Latest</small>
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- TRENDING -->
+
+<section class="section">
+
+  <div class="section-title">
+
+    <h2>🔥 Trending Now</h2>
+
+    <span id="trendCount">10 trends</span>
+
+  </div>
+
+
+  <div id="trendGrid" class="trend-grid"></div>
+
+</section>
+
+
+<!-- PLATFORMS -->
+
+<section class="section">
+
+  <div class="section-title">
+
+    <h2>📱 Platform Pulse</h2>
+
+  </div>
+
+
+  <div class="platform-grid">
+
+    <div class="platform">
+
+      <div class="platform-icon">▶️</div>
+
+      <h3>YouTube</h3>
+
+      <p>Popular videos & creators</p>
+
+      <strong>🔥 Hot right now</strong>
+
+    </div>
+
+
+    <div class="platform">
+
+      <div class="platform-icon">📸</div>
+
+      <h3>Instagram</h3>
+
+      <p>Reels & viral topics</p>
+
+      <strong>🚀 Rising</strong>
+
+    </div>
+
+
+    <div class="platform">
+
+      <div class="platform-icon">🎵</div>
+
+      <h3>TikTok</h3>
+
+      <p>Viral sounds & trends</p>
+
+      <strong>🔥 Viral</strong>
+
+    </div>
+
+
+    <div class="platform">
+
+      <div class="platform-icon">🔎</div>
+
+      <h3>Search</h3>
+
+      <p>Popular search topics</p>
+
+      <strong>📈 Growing</strong>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- INFO -->
+
+<section class="section">
+
+  <div class="info">
+
+    <h2>💡 About Viral Pulse</h2>
 
     <p>
-      Search any YouTube channel and discover its real public data,
-      channel logo, subscribers, views and videos.
+      Viral Pulse helps you discover topics that are getting
+      attention online. Explore categories, compare trends
+      and find ideas for videos, content and research.
     </p>
 
-    <input
-      id="search"
-      class="search"
-      type="text"
-      placeholder="🔎 Search YouTube channel..."
-      autocomplete="off"
-    >
+    <br>
 
-  </div>
-
-  <div class="section">
-
-    <h2>🔎 YouTube Search Results</h2>
-
-    <div id="youtubeResults" class="grid">
-
-      <div class="card empty">
-        Search for a YouTube channel to see real results.
-      </div>
-
-    </div>
-
-  </div>
-
-  <div class="section">
-
-    <h2>🔥 Trending Creators</h2>
-
-    <div class="grid">
-
-      <div class="card">
-        <div class="rank">#1</div>
-        <h3>Discover Creators</h3>
-        <p class="stat">
-          Search YouTube channels above to explore real public data.
-        </p>
-        <span class="badge">Explore</span>
-      </div>
-
-      <div class="card">
-        <div class="rank">#2</div>
-        <h3>Fast Growing Channels</h3>
-        <p class="stat">
-          Find interesting creators before they become huge.
-        </p>
-        <span class="badge">Rising</span>
-      </div>
-
-      <div class="card">
-        <div class="rank">#3</div>
-        <h3>Creator Discovery</h3>
-        <p class="stat">
-          Explore channels from different categories.
-        </p>
-        <span class="badge">Discover</span>
-      </div>
-
-    </div>
-
-  </div>
-
-</section>
-
-
-<section id="month" class="section hidden">
-
-  <h2>📅 Monthly Analysis</h2>
-
-  <div class="grid">
-
-    <div class="card">
-      <h3>January</h3>
-      <p class="stat">YouTube Trends</p>
-      <span class="badge">Analysis</span>
-    </div>
-
-    <div class="card">
-      <h3>February</h3>
-      <p class="stat">YouTube Trends</p>
-      <span class="badge">Analysis</span>
-    </div>
-
-    <div class="card">
-      <h3>March</h3>
-      <p class="stat">YouTube Trends</p>
-      <span class="badge">Analysis</span>
-    </div>
-
-    <div class="card">
-      <h3>April</h3>
-      <p class="stat">YouTube Trends</p>
-      <span class="badge">Analysis</span>
-    </div>
-
-  </div>
-
-</section>
-
-
-<section id="year" class="section hidden">
-
-  <h2>📊 Year Analysis</h2>
-
-  <div class="grid">
-
-    <div class="card year-card">
-      <div class="year">2022</div>
-      <p class="stat">Historical Trends</p>
-    </div>
-
-    <div class="card year-card">
-      <div class="year">2023</div>
-      <p class="stat">Historical Trends</p>
-    </div>
-
-    <div class="card year-card">
-      <div class="year">2024</div>
-      <p class="stat">Historical Trends</p>
-    </div>
-
-    <div class="card year-card">
-      <div class="year">2025</div>
-      <p class="stat">Historical Trends</p>
-    </div>
-
-    <div class="card year-card">
-      <div class="year">2026</div>
-      <p class="stat">Current Trends</p>
-    </div>
-
-  </div>
-
-</section>
-
-
-<section id="creators" class="section hidden">
-
-  <h2>⭐ Creator Discovery</h2>
-
-  <div class="hero">
-
-    <h2>Are you a YouTube creator?</h2>
-
-    <p>
-      Get discovered by people searching for new creators.
-    </p>
-
-    <button class="action" onclick="submitCreator()">
-      Submit Your Channel
+    <button class="button" onclick="randomTrend()">
+      🎲 Show Random Trend
     </button>
 
   </div>
 
 </section>
 
+
 </main>
 
 
 <footer>
 
-  <p>© 2026 YT Trend Analysis</p>
-  <p>Discover • Analyse • Explore</p>
+  <p>
+    <strong>🔥 Viral Pulse</strong>
+  </p>
+
+  <p>
+    Discover • Analyse • Explore
+  </p>
+
+  <p>
+    © 2026 Viral Pulse
+  </p>
 
 </footer>
 
 
 <script>
 
-/* =========================================
-   YOUTUBE API KEY
-   ========================================= */
+/*
+  VIRAL PULSE
+  Demo trend data
 
-const API_KEY = "YAHAN_APNI_API_KEY_PASTE_KARO";
+  Later we can connect real APIs.
+*/
+
+const trends = [
+
+  {
+    name:"AI Video Generators",
+    category:"Technology",
+    growth:"+842%",
+    score:96,
+    tag:"🔥 Exploding"
+  },
+
+  {
+    name:"New Gaming Update",
+    category:"Gaming",
+    growth:"+735%",
+    score:91,
+    tag:"🎮 Gaming"
+  },
+
+  {
+    name:"Cricket Highlights",
+    category:"Sports",
+    growth:"+682%",
+    score:88,
+    tag:"⚡ Hot"
+  },
+
+  {
+    name:"New Movie Trailer",
+    category:"Entertainment",
+    growth:"+621%",
+    score:85,
+    tag:"🎬 Viral"
+  },
+
+  {
+    name:"Trending Song",
+    category:"Music",
+    growth:"+590%",
+    score:82,
+    tag:"🎵 Music"
+  },
+
+  {
+    name:"AI Tools",
+    category:"Technology",
+    growth:"+528%",
+    score:79,
+    tag:"🤖 Rising"
+  },
+
+  {
+    name:"Gaming Shorts",
+    category:"Gaming",
+    growth:"+476%",
+    score:76,
+    tag:"🚀 Rising"
+  },
+
+  {
+    name:"Football News",
+    category:"Sports",
+    growth:"+431%",
+    score:73,
+    tag:"⚽ Sports"
+  },
+
+  {
+    name:"Viral Challenge",
+    category:"Entertainment",
+    growth:"+395%",
+    score:69,
+    tag:"🔥 Viral"
+  },
+
+  {
+    name:"Tech Gadgets",
+    category:"Technology",
+    growth:"+348%",
+    score:65,
+    tag:"📱 Trending"
+  }
+
+];
 
 
-/* =========================================
-   NAVIGATION
-   ========================================= */
+let currentTrends = [...trends];
 
-function openSection(section){
 
-  const sections = [
-    "home",
-    "month",
-    "year",
-    "creators"
-  ];
+/* SHOW TRENDS */
 
-  sections.forEach(id => {
+function renderTrends(data){
 
-    document
-      .getElementById(id)
-      .classList.add("hidden");
+  const grid =
+    document.getElementById("trendGrid");
+
+  grid.innerHTML = "";
+
+  if(data.length === 0){
+
+    grid.innerHTML = `
+      <div class="trend-card">
+        ❌ No trends found.
+      </div>
+    `;
+
+    return;
+  }
+
+
+  data.forEach((trend,index)=>{
+
+    const card =
+      document.createElement("div");
+
+    card.className = "trend-card";
+
+    card.innerHTML = `
+
+      <div class="rank">
+        #${index + 1}
+      </div>
+
+      <div class="trend-name">
+        ${escapeHTML(trend.name)}
+      </div>
+
+      <div class="topic">
+        📂 ${escapeHTML(trend.category)}
+      </div>
+
+      <div class="growth">
+        ${escapeHTML(trend.growth)}
+      </div>
+
+      <div class="bar">
+        <div style="width:${trend.score}%"></div>
+      </div>
+
+      <span class="tag">
+        ${escapeHTML(trend.tag)}
+      </span>
+
+    `;
+
+    grid.appendChild(card);
 
   });
 
+
+  document.getElementById("trendCount").innerText =
+    data.length + " trends";
+
+}
+
+
+/* CATEGORY FILTER */
+
+function filterCategory(category,button){
+
+  if(button){
+
+    document
+      .querySelectorAll("nav button")
+      .forEach(btn=>{
+        btn.classList.remove("active");
+      });
+
+    button.classList.add("active");
+
+  }
+
+
+  if(category === "All"){
+
+    currentTrends = [...trends];
+
+  }else{
+
+    currentTrends =
+      trends.filter(
+        trend => trend.category === category
+      );
+
+  }
+
+
+  renderTrends(currentTrends);
+
+  window.scrollTo({
+    top:500,
+    behavior:"smooth"
+  });
+
+}
+
+
+/* SEARCH */
+
+function searchTrend(){
+
+  const value =
+    document
+      .getElementById("search")
+      .value
+      .toLowerCase()
+      .trim();
+
+
+  if(value === ""){
+
+    document.getElementById("results").innerHTML = "";
+
+    renderTrends(currentTrends);
+
+    return;
+  }
+
+
+  const found =
+    trends.filter(trend =>
+      trend.name.toLowerCase().includes(value) ||
+      trend.category.toLowerCase().includes(value)
+    );
+
+
+  const results =
+    document.getElementById("results");
+
+
+  if(found.length === 0){
+
+    results.innerHTML = `
+      <div class="result">
+        ❌ No matching trend found.
+      </div>
+    `;
+
+  }else{
+
+    results.innerHTML = found.map(trend => `
+
+      <div class="result">
+
+        <h3>
+          🔥 ${escapeHTML(trend.name)}
+        </h3>
+
+        <p>
+          Category: ${escapeHTML(trend.category)}
+          • Growth: ${escapeHTML(trend.growth)}
+        </p>
+
+      </div>
+
+    `).join("");
+
+  }
+
+}
+
+
+/* COUNTRY */
+
+function changeCountry(){
+
+  const country =
+    document.getElementById("country").value;
+
+  document.getElementById("countryText").innerText =
+    "• " + country;
+
+}
+
+
+/* RANDOM TREND */
+
+function randomTrend(){
+
+  const random =
+    trends[
+      Math.floor(Math.random() * trends.length)
+    ];
+
+
+  alert(
+    "🔥 Trending Topic\n\n" +
+    random.name +
+    "\n\nGrowth: " +
+    random.growth +
+    "\nCategory: " +
+    random.category
+  );
+
+}
+
+
+/* HOME */
+
+function showHome(button){
+
   document
-    .getElementById(section)
-    .classList.remove("hidden");
+    .querySelectorAll("nav button")
+    .forEach(btn=>{
+      btn.classList.remove("active");
+    });
+
+  button.classList.add("active");
+
+  currentTrends = [...trends];
+
+  renderTrends(currentTrends);
 
   window.scrollTo({
     top:0,
     behavior:"smooth"
   });
-}
-
-
-/* =========================================
-   SEARCH
-   ========================================= */
-
-let searchTimer;
-
-document
-  .getElementById("search")
-  .addEventListener("input", function(){
-
-    clearTimeout(searchTimer);
-
-    const query = this.value.trim();
-
-    if(query.length < 2){
-
-      document.getElementById("youtubeResults").innerHTML = `
-        <div class="card empty">
-          Search for a YouTube channel to see real results.
-        </div>
-      `;
-
-      return;
-    }
-
-    searchTimer = setTimeout(function(){
-
-      searchYouTubeChannels(query);
-
-    },700);
-
-});
-
-
-/* =========================================
-   YOUTUBE SEARCH
-   ========================================= */
-
-async function searchYouTubeChannels(query){
-
-  const results =
-    document.getElementById("youtubeResults");
-
-  results.innerHTML = `
-    <div class="card loading">
-      🔎 "${escapeHTML(query)}" search ho raha hai...
-    </div>
-  `;
-
-
-  try{
-
-    if(
-      !API_KEY ||
-      API_KEY === AIzaSyAIQdCVqcsXrLmxa8GUL2KFeuLTGXX6
-    ){
-
-      throw new Error(
-        "API key code me add nahi ki gayi."
-      );
-
-    }
-
-
-    /* STEP 1
-       Search YouTube channels
-    */
-
-    const searchURL =
-      "https://www.googleapis.com/youtube/v3/search" +
-      "?part=snippet" +
-      "&type=channel" +
-      "&maxResults=10" +
-      "&q=" +
-      encodeURIComponent(query) +
-      "&key=" +
-      encodeURIComponent(API_KEY);
-
-
-    const searchResponse =
-      await fetch(searchURL);
-
-
-    const searchData =
-      await searchResponse.json();
-
-
-    if(!searchResponse.ok || searchData.error){
-
-      throw new Error(
-        searchData.error?.message ||
-        "YouTube search request failed."
-      );
-
-    }
-
-
-    if(
-      !searchData.items ||
-      searchData.items.length === 0
-    ){
-
-      results.innerHTML = `
-        <div class="card empty">
-          ❌ Koi YouTube channel nahi mila.
-        </div>
-      `;
-
-      return;
-    }
-
-
-    /* STEP 2
-       Get channel IDs
-    */
-
-    const channelIds =
-      searchData.items
-        .map(item => item.id.channelId)
-        .filter(Boolean)
-        .join(",");
-
-
-    if(!channelIds){
-
-      throw new Error(
-        "Channel ID nahi mila."
-      );
-
-    }
-
-
-    /* STEP 3
-       Get real statistics
-    */
-
-    const channelURL =
-      "https://www.googleapis.com/youtube/v3/channels" +
-      "?part=snippet,statistics" +
-      "&id=" +
-      encodeURIComponent(channelIds) +
-      "&key=" +
-      encodeURIComponent(API_KEY);
-
-
-    const channelResponse =
-      await fetch(channelURL);
-
-
-    const channelData =
-      await channelResponse.json();
-
-
-    if(!channelResponse.ok || channelData.error){
-
-      throw new Error(
-        channelData.error?.message ||
-        "Channel data request failed."
-      );
-
-    }
-
-
-    if(
-      !channelData.items ||
-      channelData.items.length === 0
-    ){
-
-      throw new Error(
-        "Channel information nahi mili."
-      );
-
-    }
-
-
-    /* STEP 4
-       Display results
-    */
-
-    results.innerHTML = "";
-
-
-    channelData.items.forEach(
-      (channel,index) => {
-
-        const snippet =
-          channel.snippet || {};
-
-        const statistics =
-          channel.statistics || {};
-
-
-        const title =
-          snippet.title || "Unknown Channel";
-
-
-        const description =
-          snippet.description || "";
-
-
-        /* REAL YOUTUBE CHANNEL LOGO */
-
-        const logo =
-          snippet.thumbnails?.high?.url ||
-          snippet.thumbnails?.medium?.url ||
-          snippet.thumbnails?.default?.url ||
-          "";
-
-
-        const subscribers =
-          formatNumber(
-            statistics.subscriberCount
-          );
-
-
-        const views =
-          formatNumber(
-            statistics.viewCount
-          );
-
-
-        const videos =
-          formatNumber(
-            statistics.videoCount
-          );
-
-
-        const channelId =
-          channel.id;
-
-
-        const published =
-          formatDate(
-            snippet.publishedAt
-          );
-
-
-        const card =
-          document.createElement("div");
-
-
-        card.className =
-          "card";
-
-
-        card.innerHTML = `
-
-          <div class="search-card">
-
-            <img
-              class="channel-logo"
-              src="${escapeHTML(logo)}"
-              alt="${escapeHTML(title)}"
-              loading="lazy"
-              onerror="this.style.display='none'"
-            >
-
-            <div class="channel-info">
-
-              <div class="rank">
-                #${index + 1}
-              </div>
-
-              <h3>
-                ${escapeHTML(title)}
-              </h3>
-
-              <p class="stat">
-                👥 Subscribers:
-                <strong>${subscribers}</strong>
-              </p>
-
-              <p class="stat">
-                👁️ Total Views:
-                <strong>${views}</strong>
-              </p>
-
-              <p class="stat">
-                🎬 Videos:
-                <strong>${videos}</strong>
-              </p>
-
-              <p class="stat">
-                📅 Joined:
-                ${published}
-              </p>
-
-              <p class="stat">
-                ${escapeHTML(
-                  description.substring(0,150)
-                )}
-              </p>
-
-              <span class="badge">
-                YouTube Channel
-              </span>
-
-              <br>
-
-              <a
-                href="https://www.youtube.com/channel/${encodeURIComponent(channelId)}"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="action"
-              >
-                ▶ Visit Channel
-              </a>
-
-            </div>
-
-          </div>
-
-        `;
-
-
-        results.appendChild(card);
-
-      }
-    );
-
-  }
-
-  catch(error){
-
-    console.error(
-      "YouTube API Error:",
-      error
-    );
-
-
-    results.innerHTML = `
-
-      <div class="card error">
-
-        ❌ Data fetch nahi ho pa raha.
-
-        <p class="stat">
-          ${escapeHTML(error.message)}
-        </p>
-
-        <p class="stat">
-          Google Cloud me YouTube Data API v3,
-          API key aur quota/restrictions check karein.
-        </p>
-
-      </div>
-
-    `;
-
-  }
 
 }
 
 
-/* =========================================
-   NUMBER FORMAT
-   ========================================= */
-
-function formatNumber(number){
-
-  const n =
-    Number(number || 0);
-
-
-  if(n >= 1000000000){
-
-    return (
-      n / 1000000000
-    ).toFixed(1) + "B";
-
-  }
-
-
-  if(n >= 1000000){
-
-    return (
-      n / 1000000
-    ).toFixed(1) + "M";
-
-  }
-
-
-  if(n >= 1000){
-
-    return (
-      n / 1000
-    ).toFixed(1) + "K";
-
-  }
-
-
-  return n.toLocaleString();
-
-}
-
-
-/* =========================================
-   DATE FORMAT
-   ========================================= */
-
-function formatDate(date){
-
-  if(!date){
-    return "Unknown";
-  }
-
-  return new Date(date)
-    .toLocaleDateString(
-      "en-IN",
-      {
-        day:"numeric",
-        month:"short",
-        year:"numeric"
-      }
-    );
-
-}
-
-
-/* =========================================
-   SECURITY
-   ========================================= */
+/* SECURITY */
 
 function escapeHTML(text){
 
-  return String(text || "")
+  return String(text)
     .replace(/&/g,"&amp;")
     .replace(/</g,"&lt;")
     .replace(/>/g,"&gt;")
@@ -953,19 +1091,11 @@ function escapeHTML(text){
 }
 
 
-/* =========================================
-   CREATOR SUBMISSION
-   ========================================= */
+/* INITIAL LOAD */
 
-function submitCreator(){
-
-  alert(
-    "Creator submission system will be added soon!"
-  );
-
-}
+renderTrends(trends);
 
 </script>
 
 </body>
-</html>
+  </html>
